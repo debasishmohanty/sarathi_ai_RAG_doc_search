@@ -2,11 +2,12 @@ import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { AdminComponent } from "./admin/admin.component";
 import { UserComponent } from "./user/user.component";
+import { WebsiteComponent } from "./website/website.component";
 
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [CommonModule, AdminComponent, UserComponent],
+  imports: [CommonModule, AdminComponent, UserComponent, WebsiteComponent],
   template: `
     <div class="app-wrapper">
       <nav class="navbar">
@@ -27,6 +28,13 @@ import { UserComponent } from "./user/user.component";
             >
               💬 User Chat
             </button>
+            <button
+              (click)="switchView('website')"
+              [class.active]="currentView === 'website'"
+              class="nav-btn website-btn"
+            >
+              🌐 Website Q&A
+            </button>
           </div>
         </div>
       </nav>
@@ -37,6 +45,9 @@ import { UserComponent } from "./user/user.component";
         </div>
         <div *ngIf="currentView === 'user'" class="view">
           <app-user></app-user>
+        </div>
+        <div *ngIf="currentView === 'website'" class="view">
+          <app-website></app-website>
         </div>
       </div>
     </div>
@@ -119,6 +130,12 @@ import { UserComponent } from "./user/user.component";
       border-color: white;
     }
 
+    .website-btn.active {
+      background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+      color: white;
+      border-color: white;
+    }
+
     .view-container {
       flex: 1;
       overflow: hidden;
@@ -153,9 +170,9 @@ import { UserComponent } from "./user/user.component";
   `,
 })
 export class AppComponent {
-  currentView: "admin" | "user" = "user";
+  currentView: "admin" | "user" | "website" = "user";
 
-  switchView(view: "admin" | "user") {
+  switchView(view: "admin" | "user" | "website") {
     this.currentView = view;
   }
 }
